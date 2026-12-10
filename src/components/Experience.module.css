@@ -1,0 +1,190 @@
+.timeline {
+  display: grid;
+  gap: clamp(3rem, 2rem + 3vw, 4.5rem);
+}
+
+.company {
+  font-size: var(--step-3);
+  letter-spacing: -0.03em;
+}
+
+.context {
+  margin-top: 0.35rem;
+  color: var(--mist);
+  font-size: var(--step--1);
+}
+
+.roles {
+  margin-top: 1.75rem;
+  display: grid;
+}
+
+/* Each role: dates on the left, a rail with a node, details on the right. */
+.role {
+  position: relative;
+  display: grid;
+  grid-template-columns: 9.5rem 1fr;
+  gap: 2.5rem;
+  padding-bottom: 2.75rem;
+}
+
+.role:last-child {
+  padding-bottom: 0;
+}
+
+.role::before {
+  content: '';
+  position: absolute;
+  left: calc(9.5rem + 1.25rem);
+  top: 0.55rem;
+  bottom: -0.55rem;
+  width: 1px;
+  background:
+    linear-gradient(var(--accent), var(--accent)) top / 100% var(--fill, 0%) no-repeat,
+    var(--line);
+}
+
+.role:last-child::before {
+  bottom: auto;
+  height: 0;
+}
+
+.roles .role:not(:last-child)::before {
+  bottom: 0;
+}
+
+.role::after {
+  content: '';
+  position: absolute;
+  left: calc(9.5rem + 1.25rem - 4px);
+  top: 0.45rem;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink-900);
+  border: 1px solid var(--line-strong);
+}
+
+.role[data-current='true']::after {
+  background: var(--accent);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
+.when {
+  font-size: var(--step--1);
+  color: var(--mist);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.1rem;
+}
+
+.detail {
+  max-width: 64ch;
+}
+
+.title {
+  font-size: var(--step-1);
+  letter-spacing: -0.015em;
+}
+
+.meta {
+  margin-top: 0.2rem;
+  color: var(--mist);
+  font-size: var(--step--1);
+}
+
+.summary {
+  margin-top: 0.9rem;
+  color: var(--paper);
+}
+
+.contributions {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.7rem;
+  color: var(--paper-dim);
+}
+
+.contributions li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+.contributions li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.78em;
+  width: 0.5rem;
+  height: 1px;
+  background: var(--accent);
+}
+
+.tech {
+  margin-top: 1.25rem;
+  font-size: var(--step--1);
+  color: var(--mist);
+  line-height: 1.6;
+}
+
+.techLabel {
+  color: var(--paper-dim);
+  font-weight: 550;
+  margin-right: 0.35rem;
+}
+
+.learning {
+  margin-top: 1.25rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 2px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  color: var(--paper);
+  font-size: 0.9875rem;
+}
+
+.learningLabel {
+  display: block;
+  font-size: var(--step--1);
+  color: var(--accent-strong);
+  margin-bottom: 0.2rem;
+}
+
+@media (max-width: 40rem) {
+  .role {
+    grid-template-columns: 1fr;
+    gap: 0.4rem;
+    padding-left: 1.75rem;
+  }
+
+  .role::before {
+    left: 4px;
+  }
+
+  .role::after {
+    left: 0;
+  }
+}
+
+/* The rail fills with accent as each role scrolls through the viewport. */
+@property --fill {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@keyframes rail-fill {
+  to {
+    --fill: 100%;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .role::before {
+      animation: rail-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 65%;
+    }
+  }
+}

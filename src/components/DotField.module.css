@@ -1,0 +1,14 @@
+.canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 60% 45%, #000 35%, transparent 85%);
+  mask-image: radial-gradient(ellipse 85% 75% at 60% 45%, #000 35%, transparent 85%);
+  animation: fade-in 1.2s ease 200ms both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

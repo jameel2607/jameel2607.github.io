@@ -1,0 +1,81 @@
+.invite {
+  max-width: 52ch;
+  color: var(--paper-dim);
+}
+
+.emailRow {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.email {
+  font-size: clamp(1.5rem, 0.9rem + 2.6vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 0% 2px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  padding-bottom: 0.15em;
+  transition: background-size 420ms var(--ease-out), color 200ms ease;
+}
+
+.email:hover {
+  background-size: 100% 2px;
+  color: var(--accent-strong);
+}
+
+.copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0 0.95rem;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  color: var(--paper-dim);
+  cursor: pointer;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.copy:hover {
+  border-color: var(--accent);
+  color: var(--paper);
+}
+
+.copy[data-copied='true'] {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+}
+
+.links {
+  margin-top: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 2rem;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--paper);
+}
+
+.links a:hover {
+  color: var(--accent-strong);
+}
+
+.location {
+  color: var(--mist);
+}
