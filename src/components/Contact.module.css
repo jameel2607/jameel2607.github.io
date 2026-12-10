@@ -1,81 +1,107 @@
+.band {
+  margin-top: clamp(4rem, 9vw, 7rem);
+  color: #fff;
+  background-color: var(--blue);
+  background-image:
+    linear-gradient(var(--blue-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--blue-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  padding-block: clamp(3rem, 7vw, 5.5rem) 1.5rem;
+}
+
+.inner {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.title {
+  font-size: var(--step-4);
+}
+
 .invite {
-  max-width: 52ch;
-  color: var(--paper-dim);
+  margin-top: 1rem;
+  max-width: 56ch;
+  color: #e6ebff;
 }
 
 .emailRow {
-  margin-top: 2rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem 1.5rem;
+  margin-top: clamp(1.5rem, 4vw, 2.75rem);
+  padding-block: 1.25rem;
+  border-block: 2px solid #fff;
 }
 
 .email {
-  font-size: clamp(1.5rem, 0.9rem + 2.6vw, 3rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
+  font-size: clamp(1.15rem, 4.1vw, 3.4rem);
   line-height: 1.1;
   text-decoration: none;
   overflow-wrap: anywhere;
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-size: 0% 2px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  padding-bottom: 0.15em;
-  transition: background-size 420ms var(--ease-out), color 200ms ease;
+  min-width: 0;
 }
 
 .email:hover {
-  background-size: 100% 2px;
-  color: var(--accent-strong);
+  color: var(--amber);
 }
 
 .copy {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  min-height: 2.5rem;
-  padding: 0 0.95rem;
-  background: transparent;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  font-size: 0.9375rem;
-  color: var(--paper-dim);
-  cursor: pointer;
-  transition: border-color 180ms ease, color 180ms ease;
+  gap: 0.5rem;
+  min-height: 2.9rem;
+  padding: 0.5rem 1.1rem;
+  background: var(--amber);
+  color: var(--ink);
+  border: 2px solid var(--amber);
+  font-weight: 700;
 }
 
-.copy:hover {
-  border-color: var(--accent);
-  color: var(--paper);
-}
-
+.copy:hover,
 .copy[data-copied='true'] {
-  border-color: var(--accent);
-  color: var(--accent-strong);
+  background: #fff;
+  border-color: #fff;
 }
 
 .links {
-  margin-top: 2.25rem;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 2rem;
+  gap: 0.5rem 2rem;
+  margin-top: 1.5rem;
 }
 
 .links a {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  text-decoration: none;
-  color: var(--paper);
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
 }
 
-.links a:hover {
-  color: var(--accent-strong);
+.links li {
+  display: inline-flex;
+  align-items: center;
+  color: #e6ebff;
 }
 
-.location {
-  color: var(--mist);
+.links a {
+  color: #fff;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 0.4);
+  font-size: var(--step--1);
+  color: #e6ebff;
+}
+
+.footer a {
+  margin-left: auto;
+  color: #fff;
 }

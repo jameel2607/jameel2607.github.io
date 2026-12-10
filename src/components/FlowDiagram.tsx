@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import type { Diagram } from '../content/types';
-import { useReducedMotion } from '../hooks/useReducedMotion';
 import styles from './FlowDiagram.module.css';
 
 interface Placed {
@@ -21,15 +20,18 @@ interface Layout {
 }
 
 const NARROW = '(max-width: 40rem)';
+/** Beside a working model the figure is a narrow column again, so it also runs top to bottom. */
+const NARROW_OR_BESIDE = '(max-width: 40rem), (min-width: 64rem)';
 
-function useNarrow() {
-  const [narrow, setNarrow] = useState(() => window.matchMedia(NARROW).matches);
+function useNarrow(query: string) {
+  const [narrow, setNarrow] = useState(() => window.matchMedia(query).matches);
   useEffect(() => {
-    const mq = window.matchMedia(NARROW);
+    const mq = window.matchMedia(query);
     const onChange = () => setNarrow(mq.matches);
     mq.addEventListener('change', onChange);
+    onChange();
     return () => mq.removeEventListener('change', onChange);
-  }, []);
+  }, [query]);
   return narrow;
 }
 
@@ -81,9 +83,8 @@ function layout(diagram: Diagram, vertical: boolean): Layout {
 }
 
 /** Lays out stages of nodes and connects them with curved, labelled edges. */
-export function FlowDiagram({ diagram, drawn }: { diagram: Diagram; drawn: boolean }) {
-  const narrow = useNarrow();
-  const reduced = useReducedMotion();
+export function FlowDiagram({ diagram, drawn, beside = false }: { diagram: Diagram; drawn: boolean; beside?: boolean }) {
+  const narrow = useNarrow(beside ? NARROW_OR_BESIDE : NARROW);
   const [hovered, setHovered] = useState<string | null>(null);
   const { width, height, nodeW, nodeH, placed, vertical } = layout(diagram, narrow);
   const uid = `dg-${diagram.columns[0][0].id}`;
@@ -103,7 +104,7 @@ export function FlowDiagram({ diagram, drawn }: { diagram: Diagram; drawn: boole
 
   return (
     <figure className={styles.figure} data-drawn={drawn} data-focus={hovered ? 'true' : undefined}>
-      <svg className={styles.svg} viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={`${uid}-t`}>
+      <svg className={styles.svg} data-vertical={vertical} viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={`${uid}-t`}>
         <title id={`${uid}-t`}>{diagram.title}</title>
         <defs>
           <marker id={`${uid}-a`} viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto">
@@ -152,13 +153,6 @@ export function FlowDiagram({ diagram, drawn }: { diagram: Diagram; drawn: boole
           return (
             <g key={`${from}-${to}`} style={{ '--i': i } as React.CSSProperties} data-state={edgeState(from, to)} className={styles.edgeGroup}>
               <path id={`${uid}-e${i}`} d={d} className={styles.edge} pathLength={1} markerEnd={`url(#${uid}-a)`} />
-              {drawn && !reduced && (
-                <circle r={2.8} className={styles.pulse}>
-                  <animateMotion dur={`${2.2 + (i % 3) * 0.35}s`} begin={`${(i * 0.45) % 2}s`} repeatCount="indefinite" rotate="auto">
-                    <mpath href={`#${uid}-e${i}`} />
-                  </animateMotion>
-                </circle>
-              )}
               {label && (
                 <text x={lx} y={ly} className={styles.edgeLabel} textAnchor={anchor}>
                   {label}
@@ -177,7 +171,7 @@ export function FlowDiagram({ diagram, drawn }: { diagram: Diagram; drawn: boole
             onMouseEnter={() => setHovered(n.id)}
             onMouseLeave={() => setHovered(null)}
           >
-            <rect x={n.x} y={n.y} width={nodeW} height={nodeH} rx={8} />
+            <rect x={n.x} y={n.y} width={nodeW} height={nodeH} rx={0} />
             <text x={n.x + nodeW / 2} y={n.y + (n.note ? 23 : 31)} textAnchor="middle" className={styles.label}>
               {n.label}
             </text>

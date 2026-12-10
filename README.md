@@ -42,11 +42,15 @@ All text lives in `src/content/`, so you never need to touch a component to upda
 
 ## Interactions
 
-- **Command menu:** press `Ctrl K` (`⌘K` on Mac) or `/`.
-- **Hero:** the name decodes from mathematical symbols, and the dot field reacts to the cursor.
-- **Case studies:** they expand in place. Their diagrams draw in, carry travelling pulses and highlight connections on hover.
-- **Scroll:** a reading-progress bar and an experience timeline that fills as you scroll.
-- **Reduced motion:** with "reduce motion" switched on in the operating system, all of the above becomes static.
+This branch (`design/alt`) is the alternate "working drawings" design: blueprint blue, wide Archivo type, and small working models you can operate.
+
+- **Hero ledger:** press the buttons to send late, repeated, early or lost processor events and watch the ledger still agree.
+- **Case studies:** each opens in place with a working model (ledger, rule engine, key rotation, OCR pipeline) beside its diagram. Hover a diagram node to trace its connections.
+- **Experience:** the schedule bars are tabs. Click one, or use the arrow keys, to read that role.
+- **Skills:** select an outlined skill to see the roles and projects that name it.
+- **Command menu:** press `Ctrl K` (`⌘K` on Mac) or `/`. `J` and `K` step through sections.
+- **Hero crosshair:** a drafting crosshair follows the mouse.
+- **Reduced motion:** with "reduce motion" switched on in the operating system, every model shows its outcome at once and nothing animates.
 
 ## Structure
 
@@ -54,7 +58,8 @@ All text lives in `src/content/`, so you never need to touch a component to upda
 src/
   content/     every piece of text and data
   components/  one component per section, each with its own CSS module
-  hooks/       active section, scroll state, reduced motion
+  components/sims/  the working models
+  hooks/       active section, scroll state, reduced motion, scripted simulations
   lib/         small helpers
   index.css    design tokens (colour, type scale, spacing) and base styles
 ```

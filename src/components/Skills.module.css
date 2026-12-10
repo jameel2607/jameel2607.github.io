@@ -1,32 +1,106 @@
-.grid {
+.wrap {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  gap: 2rem clamp(2rem, 4vw, 4rem);
+  align-items: start;
 }
 
 .group {
   display: grid;
-  grid-template-columns: 13rem 1fr;
-  gap: 1rem;
-  padding: 1.1rem 0;
-  border-top: 1px solid var(--line);
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 0.4rem 1rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--rule);
 }
 
-.name {
-  color: var(--mist);
-  font-size: var(--step--1);
-  padding-top: 0.15rem;
+.group dt {
+  font-weight: 700;
+  padding-top: 0.2rem;
 }
 
-.items {
+.group ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 1.5rem;
-  color: var(--paper);
+  gap: 0.4rem;
 }
 
-@media (max-width: 36rem) {
+.skill,
+.plain {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.1rem;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+}
+
+.skill {
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  font-weight: 550;
+  transition: background-color 120ms ease, color 120ms ease;
+}
+
+.skill:hover {
+  background: var(--hl);
+}
+
+.skill[aria-pressed='true'] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #fff;
+}
+
+.plain {
+  padding-inline: 0.3rem;
+  color: var(--ink-2);
+}
+
+.uses {
+  position: sticky;
+  top: calc(var(--nav-h) + 1.25rem);
+  min-height: 11rem;
+  padding: 1.1rem 1.2rem;
+  background: var(--sheet);
+  border: 2px solid var(--ink);
+}
+
+.usesTitle {
+  margin-bottom: 0.6rem;
+}
+
+.usesTitle b {
+  background: var(--hl);
+  padding: 0.05rem 0.35rem;
+}
+
+.uses li {
+  padding-block: 0.3rem;
+  border-top: 1px solid var(--rule);
+}
+
+.uses a {
+  color: var(--blue);
+  font-weight: 600;
+}
+
+.usesEmpty {
+  color: var(--ink-2);
+}
+
+@media (max-width: 58rem) {
+  .wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .uses {
+    position: static;
+    min-height: 0;
+    order: -1;
+  }
+}
+
+@media (max-width: 34rem) {
   .group {
-    grid-template-columns: 1fr;
-    gap: 0.4rem;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

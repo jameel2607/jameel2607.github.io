@@ -1,13 +1,16 @@
 .about {
-  display: grid;
-  gap: 1.25rem;
-  max-width: 64ch;
-  color: var(--paper-dim);
+  columns: 2 24rem;
+  column-gap: clamp(2rem, 5vw, 4.5rem);
+  max-width: 68rem;
 }
 
-.first {
+.about p {
+  break-inside: avoid;
+  margin-bottom: 1.1rem;
+}
+
+.about p:first-child {
   font-size: var(--step-1);
-  line-height: 1.5;
-  color: var(--paper);
-  letter-spacing: -0.01em;
+  line-height: 1.45;
+  font-weight: 500;
 }

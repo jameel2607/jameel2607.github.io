@@ -1,6 +1,19 @@
+import type { ComponentType } from 'react';
 import type { CaseStudy as CaseStudyData } from '../content/types';
 import { FlowDiagram } from './FlowDiagram';
+import { KeysSim } from './sims/KeysSim';
+import { LedgerSim } from './sims/LedgerSim';
+import { OcrSim } from './sims/OcrSim';
+import { RulesSim } from './sims/RulesSim';
 import styles from './CaseStudy.module.css';
+
+/** A small working model for each case study, keyed by its id. */
+const sims: Record<string, ComponentType> = {
+  payments: () => <LedgerSim heading="h4" />,
+  rules: RulesSim,
+  encryption: KeysSim,
+  ocr: OcrSim,
+};
 
 interface Props {
   study: CaseStudyData;
@@ -11,18 +24,11 @@ interface Props {
 export function CaseStudy({ study, open, onToggle }: Props) {
   const panelId = `case-${study.id}-panel`;
   const titleId = `case-${study.id}-title`;
+  const Sim = sims[study.id];
 
   return (
     <article id={`case-${study.id}`} className={styles.case} data-open={open} aria-labelledby={titleId}>
-      <p className={styles.invariant}>{study.invariant}</p>
-
       <div className={styles.summary}>
-        <div>
-          <h3 id={titleId} className={styles.title}>
-            {study.title}
-          </h3>
-          <p className={styles.context}>{study.context}</p>
-        </div>
         <dl className={styles.facts}>
           <div>
             <dt>Role</dt>
@@ -35,22 +41,26 @@ export function CaseStudy({ study, open, onToggle }: Props) {
             </dd>
           </div>
         </dl>
-      </div>
 
-      <button
-        type="button"
-        className={styles.toggle}
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={onToggle}
-      >
-        <span className={styles.toggleIcon} aria-hidden="true" />
-        {open ? 'Close the case study' : 'Read the case study'}
-      </button>
+        <div className={styles.main}>
+          <p className={`${styles.invariant} wide`}>{study.invariant}</p>
+          <h3 id={titleId} className={styles.title}>
+            {study.title}
+          </h3>
+          <p className={styles.context}>{study.context}</p>
+          <button type="button" className={styles.toggle} aria-expanded={open} aria-controls={panelId} onClick={onToggle}>
+            <span className={styles.toggleIcon} aria-hidden="true" />
+            {open ? 'Close the case study' : Sim ? 'Open the case study and its working model' : 'Open the case study'}
+          </button>
+        </div>
+      </div>
 
       <div id={panelId} className={styles.panel} inert={!open}>
         <div className={styles.panelInner}>
-          <FlowDiagram diagram={study.diagram} drawn={open} />
+          <div className={styles.bench}>
+            {Sim && open && <Sim />}
+            <FlowDiagram diagram={study.diagram} drawn={open} beside={Boolean(Sim)} />
+          </div>
 
           <div className={styles.columns}>
             <section>
@@ -69,19 +79,18 @@ export function CaseStudy({ study, open, onToggle }: Props) {
                 ))}
               </ul>
             </section>
+            <section>
+              <h4 className={styles.subhead}>Decisions and trade-offs</h4>
+              <dl className={styles.decisions}>
+                {study.decisions.map((d) => (
+                  <div key={d.title}>
+                    <dt>{d.title}</dt>
+                    <dd>{d.detail}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
           </div>
-
-          <section>
-            <h4 className={styles.subhead}>Decisions and trade-offs</h4>
-            <dl className={styles.decisions}>
-              {study.decisions.map((d) => (
-                <div key={d.title}>
-                  <dt>{d.title}</dt>
-                  <dd>{d.detail}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
 
           <p className={styles.stack}>
             <span>Stack</span> {study.stack.join(', ')}

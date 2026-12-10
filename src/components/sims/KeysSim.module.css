@@ -1,0 +1,32 @@
+.master {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.big {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  padding: 0.1rem 0.6rem;
+}
+
+.patient {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+}
+
+.cipher {
+  overflow-wrap: anywhere;
+}
+
+.cipher b {
+  font-weight: 500;
+  color: var(--blue);
+}
+
+@media (max-width: 30rem) {
+  .cipher {
+    font-size: 0.75rem;
+  }
+}

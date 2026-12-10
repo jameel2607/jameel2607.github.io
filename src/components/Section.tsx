@@ -8,19 +8,17 @@ interface Props {
   children: ReactNode;
 }
 
-/** Editorial section: sticky title column on the left, content on the right. */
 export function Section({ id, title, lede, children }: Props) {
-  const headingId = `${id}-title`;
   return (
-    <section id={id} className={styles.section} aria-labelledby={headingId}>
+    <section id={id} className={styles.section} aria-labelledby={`${id}-title`}>
       <div className={styles.inner}>
         <header className={styles.head}>
-          <h2 id={headingId} className={styles.title}>
+          <h2 id={`${id}-title`} className={`${styles.title} wide`}>
             {title}
           </h2>
           {lede && <p className={styles.lede}>{lede}</p>}
         </header>
-        <div className={styles.body}>{children}</div>
+        {children}
       </div>
     </section>
   );

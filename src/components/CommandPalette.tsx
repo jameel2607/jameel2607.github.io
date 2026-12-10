@@ -213,7 +213,7 @@ export function CommandPalette({ open, onOpenChange }: { open: boolean; onOpenCh
             </span>
           ) : (
             <span>
-              <kbd className={styles.kbd}>↑</kbd> <kbd className={styles.kbd}>↓</kbd> to move, <kbd className={styles.kbd}>Enter</kbd> to open
+              <kbd className={styles.kbd}>↑</kbd> <kbd className={styles.kbd}>↓</kbd> to move, <kbd className={styles.kbd}>Enter</kbd> to open. Outside this menu, <kbd className={styles.kbd}>J</kbd> and <kbd className={styles.kbd}>K</kbd> step through sections
             </span>
           )}
         </div>
