@@ -13,7 +13,7 @@ export const profile: Profile = {
     'Full-stack engineer working in TypeScript, with React on the front and NestJS and PostgreSQL behind it. I came to software through mathematics and applied AI.',
   statement: 'I still like problems that have a provably correct answer.',
   invite:
-    'I’m open to conversations about software engineering roles, especially on products where correctness and care for data matter. Email is the quickest way to reach me.',
+    'Questions about my work, or something you would like built right? Email is the quickest way to reach me.',
   email: 'abduljameel2607@gmail.com',
   links: {
     github: 'https://github.com/jameel2607',
