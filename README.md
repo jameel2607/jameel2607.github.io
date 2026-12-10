@@ -40,21 +40,22 @@ All text lives in `src/content/`, so you never need to touch a component to upda
 
 **Diagrams** are data too. Each case study's `diagram.columns` lists the stages from left to right, and `edges` connects them. Add `row` to a node to pin it to a lane.
 
-## Interactions
+## This branch: design v3, "Settling"
 
-- **Command menu:** press `Ctrl K` (`⌘K` on Mac) or `/`.
-- **Hero:** the name decodes from mathematical symbols, and the dot field reacts to the cursor.
-- **Case studies:** they expand in place. Their diagrams draw in, carry travelling pulses and highlight connections on hover.
-- **Scroll:** a reading-progress bar and an experience timeline that fills as you scroll.
-- **Reduced motion:** with "reduce motion" switched on in the operating system, all of the above becomes static.
+A third design, served under `/v3/`. Build it with `npx vite build --base=/v3/`.
 
-## Structure
+- **Hero:** a raw WebGL field of points (`src/field/field.ts`, loaded lazily) that settles from noise onto a wave-interference surface. The pointer is a third wave source, a click sends a ring through it, and scrolling lifts the camera until the surface reads as ruled lines.
+- **Scroll:** Lenis smooth scrolling, a pinned hero, stacked case-study cards, and a sideways "How I work" section on wide screens.
+- **Case studies:** each card has its own small scene and opens a full sheet (problem, what was built, diagram, decisions) with a view transition.
+- **Reduced motion:** the hero becomes one still frame, smooth scrolling and pinning are off, and everything is shown without animation.
+- **Fonts:** Fraunces, Hanken Grotesk and JetBrains Mono, self-hosted through Fontsource.
 
 ```
 src/
   content/     every piece of text and data
   components/  one component per section, each with its own CSS module
-  hooks/       active section, scroll state, reduced motion
-  lib/         small helpers
-  index.css    design tokens (colour, type scale, spacing) and base styles
+  field/       the WebGL hero
+  hooks/       in-view, scroll progress, magnetic pointer, reduced motion
+  lib/         the shared animation loop and smooth scrolling
+  index.css    design tokens and base styles
 ```

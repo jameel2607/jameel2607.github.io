@@ -1,63 +1,61 @@
-import { useEffect, useState } from 'react';
 import { profile } from '../content/profile';
+import { section } from '../content/sections';
+import { CopyEmail } from './CopyEmail';
 import { Icon } from './Icon';
+import { MagneticLink } from './Magnetic';
+import { Rise } from './Rise';
 import styles from './Contact.module.css';
 
+const YEAR = new Date().getFullYear();
+const [user, domain] = profile.email.split('@');
+
 export function Contact() {
-  const [copied, setCopied] = useState(false);
-
-  useEffect(() => {
-    if (!copied) return;
-    const t = window.setTimeout(() => setCopied(false), 2200);
-    return () => window.clearTimeout(t);
-  }, [copied]);
-
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(profile.email);
-      setCopied(true);
-    } catch {
-      window.location.href = `mailto:${profile.email}`;
-    }
-  };
-
   return (
     <div className={styles.contact}>
-      <p className={styles.invite}>
-        I’m open to conversations about software engineering roles, especially work on products where correctness
-        and data care matter. Email is the quickest way to reach me.
-      </p>
+      <div className={styles.glow} aria-hidden="true" />
+      <section id="contact" className={`wrap ${styles.inner}`} aria-labelledby="contact-title">
+        <div id="contact-title">
+          <Rise as="h2" className={styles.title} text={section('contact').title} em="talk." />
+        </div>
+        <p className={styles.invite}>{profile.invite}</p>
 
-      <div className={styles.emailRow}>
-        <a className={styles.email} href={`mailto:${profile.email}`}>
-          {profile.email}
+        <a className={styles.email} href={`mailto:${profile.email}`} aria-label={`Email ${profile.email}`}>
+          <span>{user}</span>
+          <span>@{domain}</span>
         </a>
-        <button type="button" className={styles.copy} onClick={copy} data-copied={copied}>
-          <Icon name={copied ? 'check' : 'copy'} size={16} />
-          <span>{copied ? 'Copied' : 'Copy email'}</span>
-        </button>
-        <span className="visually-hidden" role="status">
-          {copied ? 'Email address copied to clipboard' : ''}
-        </span>
-      </div>
 
-      <ul className={styles.links}>
-        <li>
-          <a href={profile.links.linkedin} target="_blank" rel="noreferrer">
+        <div className={styles.actions}>
+          <CopyEmail size="l" label="Copy the address" />
+          <MagneticLink className={styles.pill} href={profile.links.linkedin} target="_blank" rel="noreferrer">
             <Icon name="linkedin" />
             LinkedIn
             <span className="visually-hidden"> (opens in a new tab)</span>
-          </a>
-        </li>
-        <li>
-          <a href={profile.links.github} target="_blank" rel="noreferrer">
+          </MagneticLink>
+          <MagneticLink className={styles.pill} href={profile.links.github} target="_blank" rel="noreferrer">
             <Icon name="github" />
             GitHub
             <span className="visually-hidden"> (opens in a new tab)</span>
-          </a>
-        </li>
-        <li className={styles.location}>{profile.location}</li>
-      </ul>
+          </MagneticLink>
+        </div>
+      </section>
+
+      <footer className={`wrap ${styles.footer}`}>
+        <p>
+          © {YEAR} {profile.name}. Designed and built by me, in React, TypeScript and WebGL.
+        </p>
+        <ul>
+          <li>
+            <a className="link" href="/">
+              Main design
+            </a>
+          </li>
+          <li>
+            <a className="link" href="#top">
+              Back to top
+            </a>
+          </li>
+        </ul>
+      </footer>
     </div>
   );
 }

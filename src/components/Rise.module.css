@@ -1,0 +1,27 @@
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  /* Room for descenders and italic overhang inside the mask. */
+  padding: 0.08em 0.06em 0.18em;
+  margin: -0.08em -0.06em -0.18em;
+  white-space: pre;
+}
+
+.inner {
+  display: inline-block;
+  transform: translateY(118%) rotate(4deg);
+  transform-origin: 0 100%;
+  transition: transform 1100ms var(--ease-out) var(--d, 0s);
+  will-change: transform;
+}
+
+.rise[data-in='true'] .inner {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    transform: none;
+  }
+}

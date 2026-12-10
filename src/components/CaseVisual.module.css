@@ -1,0 +1,342 @@
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+/* ---- Ledger ---- */
+.ledger {
+  --row: clamp(2.1rem, 3.2vh + 1.5rem, 4.2rem);
+  display: grid;
+  align-content: center;
+  gap: 0.9rem;
+}
+
+.caption {
+  padding-inline: 7%;
+}
+
+.caption {
+  display: grid;
+  color: var(--hue);
+}
+
+.caption span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.5rem);
+  transition: opacity 400ms ease, transform 700ms var(--ease-out);
+}
+
+.caption span[data-on='true'] {
+  opacity: 1;
+  transform: none;
+}
+
+.ledger ul {
+  position: relative;
+  height: calc(var(--row) * 5);
+}
+
+.ledger li {
+  position: absolute;
+  inset: 0 7% auto;
+  height: calc(var(--row) - 0.45rem);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline: 0.7rem 0.9rem;
+  border-radius: 0.8rem;
+  border: 1px solid color-mix(in oklab, var(--hue) 28%, transparent);
+  background: color-mix(in oklab, var(--hue) 8%, rgb(10 8 17 / 0.55));
+  transform: translateY(calc(var(--from) * var(--row))) translateX(calc((var(--from) - 2) * 4%)) rotate(calc((var(--from) - 2) * 1.1deg));
+  transition: transform 1100ms var(--ease-out), opacity 600ms ease, border-color 600ms ease;
+  transition-delay: calc(var(--to) * 70ms);
+}
+
+.ledger[data-sorted='true'] li {
+  transform: translateY(calc(var(--to) * var(--row)));
+  border-color: color-mix(in oklab, var(--hue) 55%, transparent);
+}
+
+.ledger[data-sorted='true'] li[data-dup='true'] {
+  opacity: 0.32;
+  border-style: dashed;
+}
+
+.ledger[data-sorted='true'] li[data-dup='true'] .eventLabel {
+  text-decoration: line-through;
+}
+
+.tick {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--hue) 45%, transparent);
+  color: var(--ground);
+  transition: background 500ms ease 500ms;
+}
+
+.tick svg {
+  stroke-dasharray: 16;
+  stroke-dashoffset: 16;
+  transition: stroke-dashoffset 500ms var(--ease-out) 600ms;
+}
+
+.ledger[data-sorted='true'] li:not([data-dup='true']) .tick {
+  background: var(--hue);
+}
+
+.ledger[data-sorted='true'] li:not([data-dup='true']) .tick svg {
+  stroke-dashoffset: 0;
+}
+
+.ledger:not([data-sorted='true']) .tick,
+.ledger:not([data-sorted='true']) .tick svg {
+  transition-delay: 0ms;
+}
+
+.eventLabel {
+  color: var(--text);
+  min-width: 5.6em;
+}
+
+.amount {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, color-mix(in oklab, var(--hue) 80%, transparent), transparent) 0 0 / var(--w) 100% no-repeat;
+}
+
+/* ---- Levels ---- */
+.levels {
+  display: grid;
+  place-items: center;
+}
+
+.level {
+  position: absolute;
+  inset: calc(var(--i) * 10.5%) calc(var(--i) * 8.5%);
+  border-radius: calc(1.6rem - var(--i) * 0.2rem);
+  border: 1px solid color-mix(in oklab, var(--hue) calc(30% + var(--i) * 14%), transparent);
+  background: color-mix(in oklab, var(--hue) calc(5% + var(--i) * 3%), transparent);
+  transform: translate(calc(var(--px, 0) * var(--i) * 7px), calc(var(--py, 0) * var(--i) * 7px));
+  transition: transform 900ms var(--ease-out);
+  animation: level-pulse 5.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 420ms);
+}
+
+.level span {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.85rem;
+  color: color-mix(in oklab, var(--hue) 60%, var(--text));
+  font-size: 0.74rem;
+}
+
+@keyframes level-pulse {
+  0%,
+  70%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  12% {
+    box-shadow: inset 0 0 26px color-mix(in oklab, var(--hue) 36%, transparent);
+  }
+}
+
+.core {
+  position: relative;
+  margin-top: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.95rem 0.55rem 0.75rem;
+  border-radius: 999px;
+  background: var(--text);
+  color: var(--ground);
+  font-weight: 600;
+  box-shadow: 0 0 0 6px color-mix(in oklab, var(--hue) 30%, transparent), 0 0 50px color-mix(in oklab, var(--hue) 70%, transparent);
+}
+
+/* ---- Cipher ---- */
+.cipher canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: radial-gradient(120% 120% at 50% 50%, #000 55%, transparent 100%);
+}
+
+/* ---- Scan ---- */
+.scan {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: clamp(0.9rem, 5%, 2.25rem);
+  align-items: center;
+  padding-inline: 2%;
+}
+
+.doc {
+  position: relative;
+  aspect-ratio: 1.42;
+  border-radius: 0.9rem;
+  border: 1px solid color-mix(in oklab, var(--hue) 45%, transparent);
+  background: color-mix(in oklab, var(--hue) 9%, rgb(10 8 17 / 0.6));
+  overflow: hidden;
+  transform: rotate(-4deg);
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  grid-template-rows: 1fr auto;
+  gap: 8% 7%;
+  padding: 8% 7% 6%;
+}
+
+.photo {
+  border-radius: 0.4rem;
+  background: color-mix(in oklab, var(--hue) 30%, transparent);
+}
+
+.lines {
+  display: grid;
+  align-content: center;
+  gap: 14%;
+}
+
+.lines i {
+  height: 5px;
+  border-radius: 5px;
+  background: color-mix(in oklab, var(--hue) 42%, transparent);
+}
+
+.lines i:nth-child(2) {
+  width: 62%;
+}
+.lines i:nth-child(3) {
+  width: 84%;
+}
+.lines i:nth-child(4) {
+  width: 46%;
+}
+
+.mrz {
+  grid-column: 1 / -1;
+  font-size: clamp(0.42rem, 1.1cqw + 0.3rem, 0.62rem);
+  line-height: 1.35;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+  overflow: hidden;
+  color: color-mix(in oklab, var(--hue) 70%, var(--text));
+}
+
+.beam {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 34%;
+  background: linear-gradient(to bottom, transparent, color-mix(in oklab, var(--hue) 38%, transparent) 92%, #fff 100%);
+  transform: translateY(-110%);
+}
+
+.scan[data-active='true'] .beam {
+  animation: beam 4.2s var(--ease-in-out) infinite;
+}
+
+@keyframes beam {
+  0% {
+    transform: translateY(-110%);
+  }
+  55%,
+  100% {
+    transform: translateY(300%);
+  }
+}
+
+.fields {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.fields li {
+  display: grid;
+  grid-template-columns: 4.2em minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.fields b {
+  height: 5px;
+  border-radius: 5px;
+  background: linear-gradient(90deg, var(--hue), color-mix(in oklab, var(--hue) 30%, transparent));
+  transform-origin: 0 50%;
+}
+
+.fields svg {
+  color: var(--hue);
+}
+
+.scan[data-active='true'] .fields b {
+  animation: field 4.2s var(--ease-out) infinite backwards;
+  animation-delay: calc(0.35s + var(--i) * 0.38s);
+}
+
+.scan[data-active='true'] .fields svg {
+  animation: check 4.2s var(--ease-out) infinite backwards;
+  animation-delay: calc(0.6s + var(--i) * 0.38s);
+}
+
+@keyframes field {
+  0% {
+    transform: scaleX(0);
+    opacity: 0.3;
+  }
+  22%,
+  88% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes check {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  14%,
+  86% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 56rem) {
+  .scan {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0;
+  }
+  .fields li {
+    grid-template-columns: 3.9em minmax(0, 1fr) auto;
+    gap: 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .beam {
+    display: none;
+  }
+}

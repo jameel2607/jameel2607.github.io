@@ -7,6 +7,8 @@ import type { CaseStudy, SideProject } from './types';
 export const caseStudies: CaseStudy[] = [
   {
     id: 'payments',
+    short: 'Payments',
+    hue: 'gold',
     invariant: 'A payment counts only when the processor confirms it.',
     title: 'Card payments for a clinical platform',
     context:
@@ -78,6 +80,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'rules',
+    short: 'Rule engine',
+    hue: 'iris',
     invariant: 'A hard stop can never be overridden.',
     title: 'A rule engine for clinics in different regions',
     context:
@@ -138,6 +142,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'encryption',
+    short: 'Encryption',
+    hue: 'ice',
     invariant: 'Patient data is unreadable without its own key.',
     title: 'Encrypting patient records at rest',
     context:
@@ -192,6 +198,8 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: 'ocr',
+    short: 'Document OCR',
+    hue: 'rose',
     invariant: 'Every uploaded document ends in a result or a clear failure.',
     title: 'An identity-document OCR service',
     context:

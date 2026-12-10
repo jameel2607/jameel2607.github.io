@@ -1,81 +1,122 @@
-.invite {
-  max-width: 52ch;
-  color: var(--paper-dim);
+.contact {
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--section-gap);
+  isolation: isolate;
 }
 
-.emailRow {
+/* The dusk from the hero, returning at the end of the page. */
+.glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(55% 22% at 50% 100%, rgb(255 184 107 / 0.55), transparent 72%),
+    radial-gradient(85% 38% at 50% 102%, rgb(255 107 145 / 0.42), transparent 72%),
+    radial-gradient(130% 75% at 50% 105%, rgb(148 132 255 / 0.36), transparent 72%);
+  animation: breathe 9s var(--ease-in-out) infinite alternate;
+}
+
+@keyframes breathe {
+  to {
+    transform: scaleY(1.12);
+    transform-origin: 50% 100%;
+    opacity: 0.82;
+  }
+}
+
+.inner {
+  display: grid;
+  justify-items: start;
+}
+
+.title {
+  font-size: clamp(4rem, 2rem + 13vw, 15rem);
+  font-weight: 320;
+  font-variation-settings: 'opsz' 144;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.invite {
   margin-top: 2rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem 1.5rem;
+  max-width: 32em;
+  font-size: var(--step-1);
+  color: var(--text-dim);
+  line-height: 1.5;
 }
 
 .email {
-  font-size: clamp(1.5rem, 0.9rem + 2.6vw, 3rem);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  line-height: 1.1;
-  text-decoration: none;
-  overflow-wrap: anywhere;
-  background-image: linear-gradient(var(--accent), var(--accent));
-  background-size: 0% 2px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  padding-bottom: 0.15em;
-  transition: background-size 420ms var(--ease-out), color 200ms ease;
-}
-
-.email:hover {
-  background-size: 100% 2px;
-  color: var(--accent-strong);
-}
-
-.copy {
+  margin-top: clamp(2rem, 5vw, 4rem);
   display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  min-height: 2.5rem;
-  padding: 0 0.95rem;
-  background: transparent;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  font-size: 0.9375rem;
-  color: var(--paper-dim);
-  cursor: pointer;
-  transition: border-color 180ms ease, color 180ms ease;
+  flex-wrap: wrap;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 0.6rem + 5.4vw, 6rem);
+  font-weight: 340;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 2px no-repeat;
+  padding-bottom: 0.12em;
+  transition: background-size 900ms var(--ease-out), color 300ms ease;
 }
 
-.copy:hover {
-  border-color: var(--accent);
-  color: var(--paper);
+.email:hover,
+.email:focus-visible {
+  background-size: 100% 2px;
+  color: var(--gold);
 }
 
-.copy[data-copied='true'] {
-  border-color: var(--accent);
-  color: var(--accent-strong);
-}
-
-.links {
-  margin-top: 2.25rem;
+.actions {
+  margin-top: clamp(2rem, 4vw, 3rem);
   display: flex;
   flex-wrap: wrap;
+  gap: 0.8rem;
   align-items: center;
-  gap: 0.75rem 2rem;
 }
 
-.links a {
+.pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  text-decoration: none;
-  color: var(--paper);
+  gap: 0.6rem;
+  padding: 1.1rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgb(10 8 17 / 0.25);
+  backdrop-filter: blur(10px);
+  font-size: var(--step-1);
+  font-weight: 560;
+  line-height: 1.2;
+  translate: var(--mx, 0) var(--my, 0);
+  transition: background 300ms ease, color 300ms ease, border-color 300ms ease;
 }
 
-.links a:hover {
-  color: var(--accent-strong);
+.pill:hover {
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--ground);
 }
 
-.location {
-  color: var(--mist);
+.footer {
+  margin-top: clamp(5rem, 12vw, 11rem);
+  padding-block: 1.5rem 2rem;
+  border-top: 1px solid rgb(244 237 230 / 0.28);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+  font-size: 0.95rem;
+  color: var(--text);
+}
+
+.footer ul {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer :global(.link) {
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(rgb(244 237 230 / 0.5), rgb(244 237 230 / 0.5));
+}
+
+.footer :global(.link):hover {
+  color: #fff;
 }

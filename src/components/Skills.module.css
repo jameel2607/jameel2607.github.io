@@ -1,32 +1,106 @@
-.grid {
+.skills {
+  padding-block: var(--section-gap);
+  overflow: clip;
+}
+
+.bands {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+  margin-block: 0 clamp(3rem, 6vw, 6rem);
+  transform: rotate(-2deg) scale(1.03);
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.band {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.band[data-reverse='true'] {
+  transform: translateX(-12%);
+}
+
+.run {
+  display: flex;
+  flex: none;
+}
+
+.run span {
+  padding-inline: 0.45em;
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 1.5rem + 6vw, 6.5rem);
+  font-weight: 330;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(244 237 230 / 0.42);
+}
+
+.run span[data-lit='true'] {
+  font-style: italic;
+  -webkit-text-stroke: 0;
+  background: var(--light);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.groups {
+  border-top: 1px solid var(--line);
 }
 
 .group {
   display: grid;
-  grid-template-columns: 13rem 1fr;
-  gap: 1rem;
-  padding: 1.1rem 0;
-  border-top: 1px solid var(--line);
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
+  gap: 0.5rem 2rem;
+  align-items: baseline;
+  padding: 1.15rem clamp(0rem, 1vw, 1rem);
+  border-bottom: 1px solid var(--line);
+  transition: background 400ms ease, padding 600ms var(--ease-out);
 }
 
-.name {
-  color: var(--mist);
-  font-size: var(--step--1);
-  padding-top: 0.15rem;
+.group:hover {
+  background: linear-gradient(90deg, rgb(148 132 255 / 0.12), transparent 70%);
+  padding-left: clamp(0.75rem, 2vw, 2rem);
 }
 
-.items {
+.group dt {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step-2);
+  line-height: 1.2;
+  color: var(--text-dim);
+  transition: color 300ms ease;
+}
+
+.group:hover dt {
+  color: var(--gold);
+}
+
+.group ul {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 1.5rem;
-  color: var(--paper);
+  gap: 0.2rem 0;
+  font-size: var(--step-1);
+  font-weight: 480;
 }
 
-@media (max-width: 36rem) {
+.group li:not(:last-child)::after {
+  content: '/';
+  margin-inline: 0.7em;
+  color: var(--text-faint);
+  font-weight: 300;
+}
+
+@media (max-width: 44rem) {
   .group {
     grid-template-columns: 1fr;
-    gap: 0.4rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bands {
+    transform: none;
   }
 }

@@ -1,0 +1,159 @@
+.button {
+  --pad: 0.85rem 1.35rem;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: var(--pad);
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgb(244 237 230 / 0.05);
+  backdrop-filter: blur(10px);
+  font-weight: 560;
+  line-height: 1.2;
+  translate: var(--mx, 0) var(--my, 0);
+  transition: border-color 300ms ease, background 300ms ease, color 300ms ease;
+}
+
+.button[data-size='l'] {
+  --pad: 1.1rem 1.8rem;
+  font-size: var(--step-1);
+}
+
+.button:hover {
+  border-color: var(--text);
+  background: rgb(244 237 230 / 0.1);
+}
+
+.button[data-copied='true'] {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: rgb(255 184 107 / 0.1);
+}
+
+.icon {
+  position: relative;
+  width: 17px;
+  height: 17px;
+}
+
+.icon svg {
+  position: absolute;
+  inset: 0;
+  transition: opacity 250ms ease, transform 500ms var(--ease-out);
+}
+
+.iconCheck {
+  opacity: 0;
+  transform: scale(0.4) rotate(-30deg);
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  stroke-width: 2.4;
+}
+
+.button[data-copied='true'] .iconCopy {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.button[data-copied='true'] .iconCheck {
+  opacity: 1;
+  transform: none;
+  stroke-dashoffset: 0;
+  transition: opacity 150ms ease, transform 600ms var(--ease-out), stroke-dashoffset 500ms var(--ease-out) 80ms;
+}
+
+/* The two labels share one cell, and roll past each other. */
+.labels {
+  display: grid;
+  overflow: hidden;
+}
+
+.label,
+.done {
+  grid-area: 1 / 1;
+  transition: transform 600ms var(--ease-out), opacity 300ms ease;
+}
+
+.done {
+  transform: translateY(110%);
+  opacity: 0;
+}
+
+.button[data-copied='true'] .label {
+  transform: translateY(-110%);
+  opacity: 0;
+}
+
+.button[data-copied='true'] .done {
+  transform: none;
+  opacity: 1;
+}
+
+/* Ten sparks and a ring, fired once per copy. */
+.burst {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.burst::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--gold);
+  opacity: 0;
+}
+
+.burst i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  rotate: var(--a);
+}
+
+.burst i:nth-child(3n) {
+  background: var(--rose);
+}
+
+.burst i:nth-child(3n + 1) {
+  background: var(--iris);
+}
+
+.button[data-copied='true'] .burst::before {
+  animation: ring 800ms var(--ease-out);
+}
+
+.button[data-copied='true'] .burst i {
+  animation: spark 800ms var(--ease-out);
+}
+
+@keyframes ring {
+  0% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.35, 1.9);
+  }
+}
+
+@keyframes spark {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(clamp(60px, 8vw, 110px)) scale(0.2);
+  }
+}

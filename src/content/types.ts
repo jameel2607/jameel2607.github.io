@@ -12,12 +12,19 @@ export interface Profile {
   employer: string;
   location: string;
   headline: string;
+  /** A phrase inside `headline` to set in the display italic. */
+  headlineEmphasis: string;
   intro: string;
+  /** One line shown large once the hero field has settled. */
+  statement: string;
+  /** Shown above the contact details. */
+  invite: string;
   email: string;
   links: { github: string; linkedin: string };
   /** Optional path under /public, e.g. "/Abdul-Jameel-Resume.pdf". Leave undefined to hide the button. */
   resumeHref?: string;
   about: string[];
+  education: { what: string; where: string; note?: string }[];
   seo: { title: string; description: string; siteUrl?: string };
 }
 
@@ -55,8 +62,14 @@ export interface Diagram {
   edges: [string, string, string?][];
 }
 
+export type Hue = 'gold' | 'iris' | 'ice' | 'rose';
+
 export interface CaseStudy {
   id: string;
+  /** Two or three words for tight spaces. */
+  short: string;
+  /** Which light the case study is shown in. */
+  hue: Hue;
   invariant: string;
   title: string;
   context: string;
