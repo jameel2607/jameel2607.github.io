@@ -48,6 +48,7 @@ export function Contact() {
             © {YEAR} {profile.name}
           </p>
           <p>Designed and built by me, in React and TypeScript.</p>
+          <a href="/">Original design</a>
           <a href="#top">Back to top</a>
         </footer>
       </div>
