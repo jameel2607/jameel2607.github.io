@@ -10,6 +10,17 @@ if (!existsSync(join(dist, 'index.html'))) {
   process.exit(1);
 }
 
+// The alternate design lives in a sibling worktree (../site-alt, branch design/alt)
+// and is served at /v2/. If that folder is present, build it into dist/v2.
+const alt = join(process.cwd(), '..', 'site-alt');
+if (existsSync(join(alt, 'package.json'))) {
+  execFileSync('npx', ['vite', 'build', '--base=/v2/', '--outDir', join(dist, 'v2'), '--emptyOutDir'], {
+    cwd: alt,
+    stdio: 'inherit',
+    shell: true,
+  });
+}
+
 const remote = execFileSync('git', ['remote', 'get-url', 'origin'], { encoding: 'utf8' }).trim();
 const sha = execFileSync('git', ['rev-parse', '--short', 'HEAD'], { encoding: 'utf8' }).trim();
 const run = (args) => execFileSync('git', args, { cwd: dist, stdio: 'inherit' });
