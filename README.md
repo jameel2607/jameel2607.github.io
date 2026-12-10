@@ -20,7 +20,7 @@ Then open http://localhost:5173 in your browser.
 | `npm run build` | Type-checks and builds the production site into `dist/` |
 | `npm run preview` | Serves the built `dist/` folder locally to check the production build |
 | `npm run lint` | Lints the source |
-| `npm run deploy` | Builds and publishes to https://jameel2607.github.io (pushes `dist/` to the `gh-pages` branch). If `../site-alt` exists, its design is built into `/v2/` too. |
+| `npm run deploy` | Builds and publishes to https://jameel2607.github.io (pushes `dist/` to the `gh-pages` branch). Designs in `../site-alt` and `../site-v3`, if present, are built into `/v2/` and `/v3/`. |
 
 ## Edit the content
 

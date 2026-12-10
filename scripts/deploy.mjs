@@ -10,12 +10,19 @@ if (!existsSync(join(dist, 'index.html'))) {
   process.exit(1);
 }
 
-// The alternate design lives in a sibling worktree (../site-alt, branch design/alt)
-// and is served at /v2/. If that folder is present, build it into dist/v2.
-const alt = join(process.cwd(), '..', 'site-alt');
-if (existsSync(join(alt, 'package.json'))) {
-  execFileSync('npx', ['vite', 'build', '--base=/v2/', '--outDir', join(dist, 'v2'), '--emptyOutDir'], {
-    cwd: alt,
+// Alternate designs live in sibling worktrees and are served under sub-paths:
+//   ../site-alt (branch design/alt) -> /v2/
+//   ../site-v3  (branch design/v3)  -> /v3/
+// Each one that is present gets built into dist/<path>.
+const variants = [
+  ['site-alt', 'v2'],
+  ['site-v3', 'v3'],
+];
+for (const [folder, path] of variants) {
+  const dir = join(process.cwd(), '..', folder);
+  if (!existsSync(join(dir, 'package.json'))) continue;
+  execFileSync('npx', ['vite', 'build', `--base=/${path}/`, '--outDir', join(dist, path), '--emptyOutDir'], {
+    cwd: dir,
     stdio: 'inherit',
     shell: true,
   });
