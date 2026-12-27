@@ -1,6 +1,6 @@
 import type { SVGProps } from 'react';
 
-type Name = 'github' | 'linkedin' | 'mail' | 'external' | 'copy' | 'check' | 'menu' | 'close';
+type Name = 'github' | 'linkedin' | 'mail' | 'external' | 'copy' | 'check' | 'menu' | 'close' | 'download';
 
 const paths: Record<Name, React.ReactNode> = {
   github: (
@@ -32,6 +32,7 @@ const paths: Record<Name, React.ReactNode> = {
   ),
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
   menu: <path d="M4 8h16M4 16h16" />,
+  download: <path d="M12 4v11M7 10.5l5 5 5-5M5 20h14" />,
   close: <path d="M6 6l12 12M18 6 6 18" />,
 };
 

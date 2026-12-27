@@ -181,6 +181,27 @@
   transform: translateY(3px);
 }
 
+/* Matches the copy-email button beside it. */
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.35rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgb(244 237 230 / 0.05);
+  backdrop-filter: blur(10px);
+  font-weight: 560;
+  line-height: 1.2;
+  translate: var(--mx, 0) var(--my, 0);
+  transition: border-color 300ms ease, background 300ms ease;
+}
+
+.secondary:hover {
+  border-color: var(--text);
+  background: rgb(244 237 230 / 0.1);
+}
+
 /* Second beat: once the field is seen from above, one line holds the stage. */
 .statement {
   position: absolute;
@@ -270,6 +291,16 @@
 @media (max-width: 46rem) {
   .hero {
     height: 200svh;
+  }
+  /* A shorter label keeps the buttons to two rows on a phone. */
+  .wide {
+    display: none;
+  }
+  .secondary > span {
+    display: inline-block;
+  }
+  .secondary > span::first-letter {
+    text-transform: uppercase;
   }
   .name {
     font-size: clamp(4.2rem, 25.5vw, 11rem);

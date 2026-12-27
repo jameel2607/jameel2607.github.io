@@ -217,7 +217,7 @@ export const caseStudies: CaseStudy[] = [
       'Orientation correction and image preprocessing, with a retry on a second OCR engine.',
       'An asynchronous pipeline: upload, job state in Redis, worker processing, results and failures published to Kafka.',
       'An atomic save-and-enqueue, a non-blocking sweeper for jobs stuck in pending, and a guard against reprocessing finished jobs.',
-      'Structured logging, a CI quality gate and a container image with high-severity CVEs removed.',
+      'Structured logging, support for CI quality gates, and a container image with high-severity CVEs removed.',
     ],
     decisions: [
       {
@@ -272,7 +272,7 @@ export const sideProjects: SideProject[] = [
     kind: '2nd prize, AI 4 Andhra Police Hackathon',
     year: '2025',
     description:
-      'A 36-hour team build for investigating IT Act cases. It used local LLM agents to spot scammer decoys in messaging groups, draft legal notices and simulate the follow-up email workflow.',
+      'Built in 36 hours by a team of five, for investigating IT Act cases. It used local LLM agents to spot scammer decoys in messaging groups, draft legal notices and simulate the follow-up email workflow.',
     stack: ['Python', 'Ollama', 'LLM agents'],
     links: [],
   },

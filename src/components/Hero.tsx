@@ -5,6 +5,7 @@ import { useReducedMotion } from '../hooks/useReducedMotion';
 import { useScrollProgress } from '../hooks/useScrollProgress';
 import { onTick } from '../lib/ticker';
 import { CopyEmail } from './CopyEmail';
+import { Icon } from './Icon';
 import { MagneticLink } from './Magnetic';
 import { Rise } from './Rise';
 import styles from './Hero.module.css';
@@ -184,6 +185,14 @@ export function Hero() {
                 <path d="M9 3v11M4.5 9.8 9 14.3l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </MagneticLink>
+            {profile.resumeHref && (
+              <MagneticLink className={styles.secondary} href={`${import.meta.env.BASE_URL}${profile.resumeHref}`} download>
+                <Icon name="download" size={17} />
+                <span>
+                  <span className={styles.wide}>Download </span>résumé
+                </span>
+              </MagneticLink>
+            )}
             <CopyEmail />
           </div>
         </div>

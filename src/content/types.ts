@@ -21,7 +21,7 @@ export interface Profile {
   invite: string;
   email: string;
   links: { github: string; linkedin: string };
-  /** Optional path under /public, e.g. "/Abdul-Jameel-Resume.pdf". Leave undefined to hide the button. */
+  /** File name in /public, without a leading slash. Leave undefined to hide the buttons. */
   resumeHref?: string;
   about: string[];
   education: { what: string; where: string; note?: string }[];

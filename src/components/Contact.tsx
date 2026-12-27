@@ -26,6 +26,12 @@ export function Contact() {
 
         <div className={styles.actions}>
           <CopyEmail size="l" label="Copy the address" />
+          {profile.resumeHref && (
+            <MagneticLink className={styles.pill} href={`${import.meta.env.BASE_URL}${profile.resumeHref}`} download>
+              <Icon name="download" />
+              Download résumé
+            </MagneticLink>
+          )}
           <MagneticLink className={styles.pill} href={profile.links.linkedin} target="_blank" rel="noreferrer">
             <Icon name="linkedin" />
             LinkedIn

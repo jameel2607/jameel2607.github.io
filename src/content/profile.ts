@@ -19,7 +19,7 @@ export const profile: Profile = {
     github: 'https://github.com/jameel2607',
     linkedin: 'https://www.linkedin.com/in/abdul-jameel-a-m/',
   },
-  resumeHref: undefined,
+  resumeHref: 'Abdul-Jameel-Resume.pdf',
   about: [
     'I studied mathematics at Loyola College, then took a Master of Computer Applications at MEASI Institute of Information Technology, finishing second in the University of Madras MCA examinations in 2025. My first technical work was data: SQL contests, Power BI dashboards, and early experiments with retrieval-augmented generation.',
     'Healthcare is where that turned into engineering. At SMAART Healthcare I built an AI-assisted decision support prototype with physiotherapists and worked on a hospital management system. It taught me that software touching patient care has to be secure and explainable before it can be clever.',
