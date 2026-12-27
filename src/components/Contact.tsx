@@ -42,6 +42,14 @@ export function Contact() {
       </div>
 
       <ul className={styles.links}>
+        {profile.resumeHref && (
+          <li>
+            <a href={profile.resumeHref} download>
+              <Icon name="download" />
+              Download résumé
+            </a>
+          </li>
+        )}
         <li>
           <a href={profile.links.linkedin} target="_blank" rel="noreferrer">
             <Icon name="linkedin" />

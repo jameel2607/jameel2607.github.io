@@ -33,11 +33,12 @@ export const experience: Employer[] = [
         contributions: [
           'Built an identity-document OCR service in Python, with extraction for passports (machine-readable zone), UK driving licences, service ID cards and insurance documents. Added orientation correction and fallback between OCR engines.',
           'Made processing asynchronous: FastAPI accepts the upload, Redis tracks job state and results are published to Kafka. Added an atomic save-and-enqueue and a sweeper for stuck jobs.',
-          'Set up the service’s CI quality gate (strict linting, unit tests, container scanning) and removed high-severity CVEs from its image.',
-          'Created the shared lint, format and TypeScript baselines for frontend and backend repositories.',
+          'Contributed to functional, exploratory, API, integration, regression, end-to-end and performance testing: prepared test cases, investigated defects, verified fixes and wrote automated tests with Jest, Vitest and Playwright.',
+          'Supported CI quality gates with strict linting and container scanning, and fixed high-severity vulnerabilities in the service’s image.',
+          'Helped establish the shared ESLint, Prettier and TypeScript configurations.',
           'Built TestGen, a test generator for TypeScript, at an internal company hackathon and published it on npm.',
         ],
-        tech: ['Python', 'FastAPI', 'Tesseract', 'EasyOCR', 'PaddleOCR', 'Redis', 'Kafka', 'Docker', 'Trivy', 'TypeScript'],
+        tech: ['Python', 'FastAPI', 'Tesseract', 'EasyOCR', 'PaddleOCR', 'Redis', 'Kafka', 'Docker', 'Trivy', 'TypeScript', 'Jest', 'Vitest', 'Playwright'],
       },
     ],
   },
@@ -45,13 +46,13 @@ export const experience: Employer[] = [
     company: 'SMAART Healthcare',
     roles: [
       {
-        title: 'Software and Data Consultant',
+        title: 'Software & Data Consultant – AI Solutions',
         type: 'Full-time',
         start: 'Aug 2025',
         end: 'Nov 2025',
         location: 'Chennai',
         contributions: [
-          'Built an AI clinical decision support prototype for physiotherapy using retrieval-augmented generation, vector search and structured clinical schemas.',
+          'Built an AI clinical decision support prototype for physiotherapy (knee osteoarthritis) using retrieval-augmented generation, vector search and structured clinical schemas.',
           'Worked with physiotherapists to turn treatment protocols into recommendations the system could explain.',
           'Built parts of a hospital management system covering appointment booking and health records (React, Express, Node.js, MongoDB). Secured it with JWT, role-based access and AES-256 encryption, and tested it with Jest, Postman and OWASP ZAP.',
           'Took part in requirement analysis and agile planning with the core team.',

@@ -32,6 +32,7 @@ export function Hero() {
             </a>
             {profile.resumeHref && (
               <a className={styles.secondary} href={profile.resumeHref} download>
+                <Icon name="download" />
                 Download résumé
               </a>
             )}
