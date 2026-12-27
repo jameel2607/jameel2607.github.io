@@ -1,7 +1,12 @@
 import type { Award, Certification } from './types';
 
-/** Verified on LinkedIn with dates. Add `url` for a credential link. */
+/** Newest first. Add `url` for a credential link. */
 export const certifications: Certification[] = [
+  {
+    name: 'ISTQB Certified Tester Foundation Level (CTFL)',
+    issuer: 'ISTQB',
+    date: 'May 2026',
+  },
   {
     name: 'PCEP – Certified Entry-Level Python Programmer',
     issuer: 'OpenEDG Python Institute',

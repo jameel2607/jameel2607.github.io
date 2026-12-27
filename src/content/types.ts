@@ -15,7 +15,7 @@ export interface Profile {
   intro: string;
   email: string;
   links: { github: string; linkedin: string };
-  /** Optional path under /public, e.g. "/Abdul-Jameel-Resume.pdf". Leave undefined to hide the button. */
+  /** Optional site path. The PDF lives in the main design's /public and is shared, so it 404s in this design's dev server. Leave undefined to hide the button. */
   resumeHref?: string;
   about: string[];
   seo: { title: string; description: string; siteUrl?: string };

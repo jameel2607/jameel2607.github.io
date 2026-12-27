@@ -55,6 +55,12 @@ export function Hero() {
               <a className={styles.primary} href="#work">
                 See the work
               </a>
+              {profile.resumeHref && (
+                <a className={styles.secondary} href={profile.resumeHref} download>
+                  <Icon name="download" />
+                  Download résumé
+                </a>
+              )}
               <CopyEmail className={styles.secondary} />
               <a className={styles.icon} href={profile.links.github} target="_blank" rel="noreferrer" aria-label="GitHub (opens in a new tab)">
                 <Icon name="github" size={22} />
@@ -62,11 +68,6 @@ export function Hero() {
               <a className={styles.icon} href={profile.links.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn (opens in a new tab)">
                 <Icon name="linkedin" size={22} />
               </a>
-              {profile.resumeHref && (
-                <a className={styles.secondary} href={profile.resumeHref} download>
-                  Download résumé
-                </a>
-              )}
             </div>
           </div>
 
