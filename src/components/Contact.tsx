@@ -4,6 +4,7 @@ import { CopyEmail } from './CopyEmail';
 import { Icon } from './Icon';
 import { MagneticLink } from './Magnetic';
 import { Rise } from './Rise';
+import { VersionSwitch } from './VersionSwitch';
 import styles from './Contact.module.css';
 
 const YEAR = new Date().getFullYear();
@@ -46,15 +47,11 @@ export function Contact() {
       </section>
 
       <footer className={`wrap ${styles.footer}`}>
+        <VersionSwitch />
         <p>
           © {YEAR} {profile.name}. Designed and built by me, in React, TypeScript and WebGL.
         </p>
         <ul>
-          <li>
-            <a className="link" href="/">
-              Main design
-            </a>
-          </li>
           <li>
             <a className="link" href="#top">
               Back to top

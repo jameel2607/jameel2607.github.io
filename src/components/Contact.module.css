@@ -97,7 +97,8 @@
 }
 
 .footer {
-  margin-top: clamp(5rem, 12vw, 11rem);
+  position: relative;
+  margin-top: clamp(9.5rem, 12vw, 11rem); /* room for the version previews */
   padding-block: 1.5rem 2rem;
   border-top: 1px solid rgb(244 237 230 / 0.28);
   display: flex;
