@@ -24,8 +24,7 @@ export function Contact() {
   return (
     <div className={styles.contact}>
       <p className={styles.invite}>
-        I’m open to conversations about software engineering roles, especially work on products where correctness
-        and data care matter. Email is the quickest way to reach me.
+        Questions about my work, or something you would like built right? Email is the quickest way to reach me.
       </p>
 
       <div className={styles.emailRow}>
